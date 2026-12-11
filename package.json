@@ -1,0 +1,20 @@
+{
+  "name": "prime-checker",
+  "version": "1.0.0",
+  "description": "Um módulo npm simples que verifica se um número é primo.",
+  "keywords": [
+    "primo",
+    "primos",
+    "number",
+    "math",
+    "prime",
+    "isprime"
+  ],
+  "license": "MIT",
+  "author": "Gabriel Soares Parrião",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.js"
+  }
+}

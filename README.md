@@ -1,11 +1,16 @@
 # prime-checker
 
-Módulo npm que verifica se um número é primo. Primeiro projeto de certificação da trilha de Desenvolvimento Back-End e APIs.
+Um módulo npm simples que verifica se um número é primo.
+
+[![npm version](https://img.shields.io/npm/v/prime-checker)](https://www.npmjs.com/package/prime-checker)
+![license](https://img.shields.io/npm/l/prime-checker)
+
+---
 
 ## Instalação
 
 ```bash
-npm install
+npm install prime-checker
 ```
 
 ## Uso
@@ -13,40 +18,48 @@ npm install
 ```js
 const { isPrime } = require('prime-checker');
 
-console.log(isPrime(7));   // true
-console.log(isPrime(8));   // false
-console.log(isPrime(1));   // false
-console.log(isPrime(-3));  // false
+isPrime(7);   // true
+isPrime(10);  // false
+isPrime(2);   // true
 ```
-
-## API
 
 ### `isPrime(num)`
 
-Recebe um número e devolve `true` se ele for primo, `false` caso contrário.
+Verifica se um número é primo.
 
-Um número primo é um inteiro maior que 1 que não possui divisores além de 1 e dele próprio.
+Um número primo é um inteiro maior que 1 que não tem divisores além de 1 e dele próprio (ex.: 2, 3, 5, 7, 11).
 
-| Entrada | Retorno | Por quê |
+**Parâmetro**
+
+| Nome | Tipo | Descrição |
 |---|---|---|
-| `2` | `true` | menor primo, único par primo |
-| `7` | `true` | primo |
-| `1` | `false` | não é maior que 1 |
-| `0` | `false` | não é maior que 1 |
-| `9` | `false` | divisível por 3 |
-| `-7` | `false` | negativo |
-| `4.5` | `false` | não é inteiro |
-| `"7"` | `false` | string, não número |
+| `num` | `number` | O número a ser verificado |
+
+**Retorno:** `boolean` — `true` se for primo, `false` caso contrário.
+
+**Comportamento em entradas inválidas**
+
+Valores que não são inteiros — `NaN`, `Infinity`, `null`, strings numéricas como `"7"` — retornam `false` em vez de lançar erro.
+
+```js
+isPrime(1);        // false — 1 não é primo
+isPrime(0);        // false
+isPrime(-7);       // false — negativos não são primos
+isPrime(3.5);      // false — não é inteiro
+isPrime('7');      // false — string, não número
+isPrime(NaN);      // false
+isPrime(Infinity); // false
+```
+
+---
 
 ## Como funciona
 
-1. Descarta tudo que não seja inteiro maior que 1 (`Number.isInteger` cobre `NaN`, `Infinity` e strings numéricas).
-2. Trata o `2` separadamente, porque é o único primo par.
-3. Descarta os demais pares.
-4. Testa apenas divisores ímpares, de 3 até a raiz quadrada do número. Se `num = a × b`, pelo menos um dos fatores é menor ou igual à raiz — então não é preciso testar além disso.
-5. Se nenhum divisor foi encontrado, o número é primo.
+O algoritmo testa divisores ímpares apenas até a raiz quadrada do número: se `num = a × b`, então um dos dois fatores é menor ou igual à raiz de `num`. Isso reduz bastante o número de operações em relação a testar todos os divisores.
 
-Para 7.919 (primo), isso resolve em 44 divisões em vez de 7.918.
+O código também trata os casos triviais antes do laço — números menores ou iguais a 1, o 2 (único primo par) e os demais pares — de forma que o laço só percorra divisores ímpares.
+
+---
 
 ## Testes
 
@@ -54,6 +67,21 @@ Para 7.919 (primo), isso resolve em 44 divisões em vez de 7.918.
 npm test
 ```
 
+Os testes usam o módulo `assert` do Node, sem dependências externas. O arquivo `test.js` cobre casos primos, compostos, negativos, não inteiros e valores inválidos.
+
+---
+
+## Requisitos
+
+- Node.js — sem dependências de runtime
+
+---
+
 ## Licença
 
-MIT
+[MIT](LICENSE)
+
+## Autor
+
+Gabriel Soares Parrião
+🔗 [GitHub](https://github.com/Gabriel-Soares-code)

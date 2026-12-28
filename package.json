@@ -1,5 +1,5 @@
 {
-  "name": "prime-checker",
+  "name": "@gabrielsoares-dev/prime-checker",
   "version": "1.0.0",
   "description": "Um módulo npm simples que verifica se um número é primo.",
   "keywords": [

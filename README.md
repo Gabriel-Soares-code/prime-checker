@@ -2,21 +2,21 @@
 
 Um módulo npm simples que verifica se um número é primo.
 
-[![npm version](https://img.shields.io/npm/v/prime-checker)](https://www.npmjs.com/package/prime-checker)
-![license](https://img.shields.io/npm/l/prime-checker)
+[![npm version](https://img.shields.io/npm/v/@gabrielsoares-dev/prime-checker)](https://www.npmjs.com/package/@gabrielsoares-dev/prime-checker)
+![license](https://img.shields.io/npm/l/@gabrielsoares-dev/prime-checker)
 
 ---
 
 ## Instalação
 
 ```bash
-npm install prime-checker
+npm install @gabrielsoares-dev/prime-checker
 ```
 
 ## Uso
 
 ```js
-const { isPrime } = require('prime-checker');
+const { isPrime } = require('@gabrielsoares-dev/prime-checker');
 
 isPrime(7);   // true
 isPrime(10);  // false
@@ -67,7 +67,7 @@ O código também trata os casos triviais antes do laço — números menores ou
 npm test
 ```
 
-Os testes usam o módulo `assert` do Node, sem dependências externas. O arquivo `test.js` cobre casos primos, compostos, negativos, não inteiros e valores inválidos.
+Os testes rodam com o módulo `assert` do Node, sem dependências externas. O arquivo `test.js` cobre casos primos, compostos, negativos, não inteiros e valores inválidos.
 
 ---
 
@@ -85,3 +85,4 @@ Os testes usam o módulo `assert` do Node, sem dependências externas. O arquivo
 
 Gabriel Soares Parrião
 🔗 [GitHub](https://github.com/Gabriel-Soares-code)
+📦 [npm](https://www.npmjs.com/~gabrielsoares-dev)
